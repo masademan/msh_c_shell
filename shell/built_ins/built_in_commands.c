@@ -92,7 +92,6 @@ int shell_exit(const char **args, size_t num_args) {
     return SHELL_EXIT_CODE;
 }
 
-// TODO: FINISH
 int shell_export(const char **args, size_t num_args) {
     if (num_args > 2) {
         fprintf(stderr, "-%s: export: too many arguments\n", SHELL_NAME);
