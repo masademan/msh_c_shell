@@ -56,7 +56,7 @@ static size_t offset_to_next_token(const StringArray *tokens, size_t curr_idx) {
             check_next_char('}');
         }
 
-        if (!has_open_parens()) {
+        if (!has_open_parens() && !has_open_braces()) {
             break;
         }
     }
@@ -175,7 +175,6 @@ int shell_execute(const StringArray *tokens, size_t token_idx) {
                 command_status = shell_execute(tokens, token_idx + 1);
             }
             token_mode = NOTHING_MODE;
-
         } else if (is_token(token, "}")) {
             break;
         } else if (is_token(token, ";")) {
